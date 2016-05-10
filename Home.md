@@ -2,8 +2,8 @@
 This wiki provides insight on how to use certain features inside the Arma Intellij Plugin. This wiki also shows how some internal features work, like syntax checking, to provide further clarification of why some things work and some things don't.
 
 ### Navigation
-[Create A Project](todo)  
-> This page shows how to create a project from an existing Arma 3 Mission.
+[Create A Project](https://github.com/kayler-renslow/arma-intellij-plugin/wiki/Create-A-Project)  
+> This page shows how to create a project from an existing Arma 3 Mission. You can also just watch the [video walkthrough](https://www.youtube.com/watch?v=BOkfMCutb7U)
 
 [Content Assist](todo)
 > Content assist provides suggestions on what Intellij things you will want to type next. Content assist is applied for getting functions from CfgFunctions and stringtable entries from Stringtable.xml when typing localize. 
