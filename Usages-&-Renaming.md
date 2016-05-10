@@ -1,4 +1,3 @@
-# Finding Usages and Rename Refactoring
 Finding usages refers to looking into every SQF file and finding the usage of something in each file. Rename refactoring refers to finding all usages of something and renaming those usages with only one action.
 
 ## Finding Usages
