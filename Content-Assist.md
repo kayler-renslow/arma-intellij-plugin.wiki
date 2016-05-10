@@ -14,7 +14,7 @@ When the keybind is invoked after "localize", all Stringtable.xml entries will b
 
 The stringtable.xml format is specified [here](https://community.bistudio.com/wiki/Stringtable.xml).  
 
-**It must be noted that** all xml tags must be capitalized. For exmaple: Project, Package, Container, and Key must all be capitalized like they were just typed. For the attribute "ID" inside the Key tag, it must be all caps as well.
+**It must be noted that** all xml tags must be capitalized. For example: Project, Package, Container, and Key must all be capitalized like they were just typed. For the attribute "ID" inside the Key tag, it must be all caps as well.
 
 ### Misc Auto-completion 
 A few shortcuts are:  
