@@ -19,3 +19,6 @@ A video showcasing how to get started with the plugin and a demo of some of it's
 
 [Create A Live Template](https://www.jetbrains.com/help/idea/2016.1/creating-and-editing-live-templates.html)
 > Learn how to utilize Intellij's live template api and create your own template code for things like for loops.
+
+[FAQ](https://github.com/kayler-renslow/arma-intellij-plugin/wiki/FAQ)
+> Before you report a bug on why something shouldn't be an error or want to ask a question, read the FAQ please.
