@@ -25,7 +25,7 @@ statement ::= `(assignment | params_statement | private_decl | scope_manager | c
 `if (true) then {};`
 
 ### Assignments
-All assignments, no matter where, must end with a semicolon. The semicolon is technically not inside the assignment rule and is added later.
+All assignments, no matter where, must end with a semicolon. The semicolon is technically not inside the assignment rule and is added later.  
 assignment ::= `variable '=' expression | params_statement | switch_statement | if_statement | code_block`
 
 **Samples:**  
