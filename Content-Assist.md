@@ -1,3 +1,4 @@
+## Auto-completion and Content assist
 Auto-completion and content assist is accessible at any time via the keybind: ctrl+space.
 
 ### Function retrieving from description.ext >> CfgFunctions
