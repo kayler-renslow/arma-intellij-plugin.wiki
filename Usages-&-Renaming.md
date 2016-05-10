@@ -27,12 +27,12 @@ Example:
 			{  
 					class myCategory  
 					{  
-							class myFunction {file = "myFile.sqf";}; //myTag_fnc_myFunction's file is changeable in the dialog  
-							class other; //myTag_fnc_other's file is non-changeable in the dialog and is simply fn_other.sqf  
+							class myFunction {file = "myFile.sqf";};  
+							class other;  
 					};  
 			};  
 	};  
  
-
+For the above example, myTag_fnc_myFunction's file is changeable in the dialog. On the other hand, myTag_fnc_other's file is non-changeable in the dialog and is simply fn_other.sqf
   
 Clarification on tag classes and function classes is available at the [Arma wiki](https://community.bistudio.com/wiki/Functions_Library_(Arma_3)#Tag).
