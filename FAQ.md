@@ -7,3 +7,4 @@ No. Virtually every feature that makes the plugin stand out from Notepad++ or an
 ### Why does this thing report an error even though it isn't?
 The grammar is designed to be short and concise. Arma's scripting interpreter isn't strict at all and will take a lot of small variations of the same script. Since almost every feature is dependent on the grammar, the messier it is, the harder it is to implement features like function lookup. Also, there really should be a better standard for SQF scripting...
 
+The grammar is meant to report errors when there are actually errors, fixing the other errors just make SQF more standard.
