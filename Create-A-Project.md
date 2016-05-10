@@ -1,5 +1,5 @@
 # Creating a New Project
-This page will show you how to create a new Intellij project and import your Arma 3 Mission file folder (*.altis, *.VR)
+This page will show you how to create a new Intellij project and import your Arma 3 Mission file folder (*.altis, *.VR, etc.)
 
 ### Video walk-through
 https://www.youtube.com/watch?v=BOkfMCutb7U
