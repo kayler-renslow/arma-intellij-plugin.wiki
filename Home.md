@@ -9,8 +9,11 @@ A video showcasing how to get started with the plugin and a demo of some of it's
 [Create A Project](https://github.com/kayler-renslow/arma-intellij-plugin/wiki/Create-A-Project)  
 > This page shows how to create a project from an existing Arma 3 Mission.
 
-[Content Assist](todo)
+[Content Assist](https://github.com/kayler-renslow/arma-intellij-plugin/wiki/Content-Assist)
 > Content assist provides suggestions on what Intellij things you will want to type next. Content assist is applied for getting functions from CfgFunctions and stringtable entries from Stringtable.xml when typing localize. 
+
+[Usages & Renaming](todo)
+> Finding usages and rename refactoring are outlined in this page.
 
 [Syntax Checking Overview](https://github.com/kayler-renslow/arma-intellij-plugin/wiki/Syntax-Checking-Overview)  
 > This page shows the underlying implementation for the SQF grammar. It is very technical, but hopefully any small bit of understanding will help understand why some things are errors and others are not.
