@@ -1,5 +1,3 @@
-# Syntax Checking Overview
-
 Below is a very technical overview of the grammar for SQF. Everything inside code sections denotes the implementation. Most of the implementation below is a rough mock-up.  
 
 The bar, '|', denotes or. Example: `'a' '=' ('1' | '2') ` can be a=1 or a=2.  
