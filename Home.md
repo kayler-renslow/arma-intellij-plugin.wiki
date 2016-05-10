@@ -1,4 +1,3 @@
-# Intro
 This wiki provides insight on how to use certain features inside the Arma Intellij Plugin. This wiki also shows how some internal features work, like syntax checking, to provide further clarification of why some things work and some things don't.
 
 ### Video Walk-through
@@ -12,7 +11,7 @@ A video showcasing how to get started with the plugin and a demo of some of it's
 [Content Assist](https://github.com/kayler-renslow/arma-intellij-plugin/wiki/Content-Assist)
 > Content assist provides suggestions on what Intellij things you will want to type next. Content assist is applied for getting functions from CfgFunctions and stringtable entries from Stringtable.xml when typing localize. 
 
-[Usages & Renaming](todo)
+[Usages & Renaming](https://github.com/kayler-renslow/arma-intellij-plugin/wiki/Usages-%26-Renaming)
 > Finding usages and rename refactoring are outlined in this page.
 
 [Syntax Checking Overview](https://github.com/kayler-renslow/arma-intellij-plugin/wiki/Syntax-Checking-Overview)  
