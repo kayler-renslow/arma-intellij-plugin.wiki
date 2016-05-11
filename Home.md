@@ -9,7 +9,7 @@ A video showcasing how to get started with the plugin and a demo of some of it's
 > This page shows how to create a project from an existing Arma 3 Mission.
 
 [Content Assist](https://github.com/kayler-renslow/arma-intellij-plugin/wiki/Content-Assist)
-> Content assist provides suggestions on what Intellij things you will want to type next. Content assist is applied for getting functions from CfgFunctions and stringtable entries from Stringtable.xml when typing localize. 
+> Content assist provides suggestions on what Intellij thinks you will want to type next. Content assist is applied for getting functions from CfgFunctions and stringtable entries from Stringtable.xml when typing localize. 
 
 [Usages & Renaming](https://github.com/kayler-renslow/arma-intellij-plugin/wiki/Usages-%26-Renaming)
 > Finding usages and rename refactoring are outlined in this page.
