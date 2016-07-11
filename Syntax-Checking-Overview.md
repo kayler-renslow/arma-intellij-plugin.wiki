@@ -8,16 +8,13 @@ The plus sign and asterisk mean one or more and zero or more respectively. For e
 For asterisk, 'a'* can be nothing, a, aa, aaa, etc.  
 
 Anything inside quotes denotes raw text.
-
-One last thing. COMMAND refers to any command for SQF.
-
 ## The implementations of the grammar.
 
 ### SQF File
 An SQF file is made up with zero or more statements.
 
 ### Statements
-statement ::= `(assignment | params_statement | private_decl | scope_manager | codeblock_expr | control_struct | try_catch | expression) ';'`  
+statement ::= `(assignment | case_statement | expression | quest_statement) ';'`  
 
 **Samples:**  
 `_test = 1;`  
@@ -25,19 +22,61 @@ statement ::= `(assignment | params_statement | private_decl | scope_manager | c
 `if (true) then {};`
 
 ### Assignments
-All assignments, no matter where, must end with a semicolon. The semicolon is technically not inside the assignment rule and is added later.  
-assignment ::= `variable '=' expression | params_statement | switch_statement | if_statement | code_block`
+All assignments, no matter where, must end with a semicolon. The semicolon is technically not inside the assignment rule and is added later. Command syntactically will allow any command, but Intellij will make sure that it is only the private keyword, or an error will appear.
+assignment ::= `(command? variable) '=' (expression | code_block)`
 
 **Samples:**  
 `test = params["_hello"]`  
 `_hello = {}`
+`private _hello = 0;`
 
 ### Expressions
-Expressions require an operator and operand(s) or are an operand alone.  
-expression ::= `exp_operand exp_operator expression | exp_operand`  
-exp_operand ::= `exp_command | number | string | variable | code_block | '(' expression ')'`  
-exp_command ::= `(number | string | array | variable) COMMAND exp_operand? | COMMAND exp_operand | COMMAND`  
+Expressions require an operator and operand(s) or are an operand alone. _Since version 1.0.4, all commands are placed in an expression, which is why "keyword" commands like "if" and "else" were removed._
+```
+expression ::= conditional_group_
+            | add_group_
+            | comp_expression
+            | mul_group_
+            | unary_group_
+            | exponent_expression
+            | config_fetch_expression
+            | command_expression
+            | literal_expression
+            | paren_expression
 
+add_group_ ::= add_expression | sub_expression
+mul_group_ ::= mul_expression | div_expression | mod_expression
+unary_group_ ::= unary_expression
+conditional_group_::= bool_and_expression | bool_or_expression | bool_not_expression
+
+unary_expression ::= (PLUS | MINUS) (literal_expression | paren_expression)
+
+literal_expression ::= string
+                    | macro_call
+                    | variable
+                    | INTEGER_LITERAL
+                    | array_val
+                    | DEC_LITERAL
+
+add_expression ::= expression '+' expression
+sub_expression ::= expression '-' expression
+mul_expression ::= expression '*' expression
+div_expression ::= expression '/' expression
+mod_expression ::= expression '%' expression
+
+bool_and_expression ::= expression '&&' expression
+bool_or_expression ::= expression '||' expression
+bool_not_expression::= '!' expression
+
+comp_expression ::= expression ('==' | '!=' | '<' | '<=' | '>' | '>=') expression
+
+config_fetch_expression ::= expression ('/' | '>>') expression
+
+exponent_expression ::= expression (CARET expression)+
+command_expression ::= ((('+' | '-' | '!' | 'not')? (paren_expression | literal_expression)) | code_block)? command ((code_block expression?) | expression)?
+
+paren_expression ::= '(' expression ')'
+```
 **Samples:**  
 `1+1`  
 `setPos 1`  
@@ -52,6 +91,16 @@ code_block ::= `'{' statement* '}'`
 `{}`  
 `{_test=1; _test=2;}`  
 
+### Non-binary Values
+```
+string ::= STRING_LITERAL //anything enclosed in single quotes or double quotes
+
+macro_call ::= variable '(' expression (',' expression)* ')'
+
+array_val ::= ('[]') | ('[' array_entry (',' array_entry)* ']' )
+array_entry ::= expression | code_block
+```
+
 ### Scope Managers
 Scope managers are anything that can manipulate the scope of the program.  
 scope_manager ::= `('goto' ':' string) | ('breakTo' string) | (expression? 'breakOut' string) | 'continue' | 'break' | ('scopeName' string)`  
@@ -61,41 +110,8 @@ scope_manager ::= `('goto' ':' string) | ('breakTo' string) | (expression? 'brea
 `1+1 breakOut "scope"`
 `continue`
 
-### Params statement
-params_statement ::= `expression? 'params' '[' params_param (',' params_param)* ']'`  
-params_param ::= `('[' string (',' expression)* ']') | string`
-
-**Samples:**  
-`[] params ["_test"]`  
-`params [["_test", 1]]`  
-
-
-### Private declaration
-private_decl ::= `'private' ('[' string (',' string)* ']') | string`  
-
-**Samples:**  
-`private "_test"`  
-`private ["_test"]`
-
-### Control Structures
-control_struct ::= `if_statement | switch_statement | loop_for | loop_for_from | loop_for_each | loop_while | wait_until_statement | quest_statement`  
-
-if_statement ::= `'if' '(' expression ')' (('then' code_block ('else' code_block)?) | 'exitWith' code_block | 'throw' expression)`  
-
-switch_statement ::= `'switch' ('(' expression ')' | expression) 'do' '{' (switch_case)* '}'`  
-switch_case ::= `('case' expression (':' code_block)? ';') | ('default' code_block ':')`  
-
-loop_for ::= `'for' '[' '{' (assignment ';')* '}' ',' '{' expression '}' ',' '{' (assignment ';')* '}' ']' 'do' code_block`  
-loop_for_from ::= `'for' string 'from' expression 'to' expression ('step' expression)? 'do' code_block`  
-loop_for_each ::= `code_block 'forEach' expression`
-
-loop_while ::= `'while' '{' (assignment ';')* expression? '}' 'do' code_block`  
-
-wait_until_statement ::= `'waitUntil' code_block`  
-
-quest_statement ::= `'?' expression ':' expression`  
-
-**Samples:**  
-`if (true) then{}`  
-`while {true} do {}`  
-`while{a=1; true} do {}`
+### Misc things
+```
+case_statement ::= command expression ':' code_block //intellij verifies only 'case' is the command
+quest_statement ::= '?' expression ':' expression
+```
