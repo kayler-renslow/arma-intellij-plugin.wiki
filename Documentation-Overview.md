@@ -8,7 +8,7 @@ Example use cases:
 ````
 /*
 See @command createVehicle to learn how to create vehicles
-See @bis BIS_fn_mp to send something to server.
+See @bis BIS_fnc_mp to send something to server.
 See @fnc myTag_fnc_myDescriptionExtFunction to learn something.
 */
 ````
