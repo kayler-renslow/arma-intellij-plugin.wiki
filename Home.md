@@ -14,9 +14,6 @@ A video showcasing how to get started with the plugin and a demo of some of it's
 [Usages & Renaming](https://github.com/kayler-renslow/arma-intellij-plugin/wiki/Usages-%26-Renaming)
 > Finding usages and rename refactoring are outlined in this page.
 
-[Syntax Checking Overview](https://github.com/kayler-renslow/arma-intellij-plugin/wiki/Syntax-Checking-Overview)  
-> This page shows the underlying implementation for the SQF grammar. It is very technical, but hopefully any small bit of understanding will help understand why some things are errors and others are not.
-
 [Documentation Overview](https://github.com/kayler-renslow/arma-intellij-plugin/wiki/Documentation-Overview)  
 > Learn about function documentation and wiki command documentation lookup in this section.
 
